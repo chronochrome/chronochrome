@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import { sampleLightHue } from "chronochrome";
 import { liquidGlassVars } from "@chronochrome/liquid-glass";
-import { GlassButton, GlassStyles } from "./vendor/liquid-glass";
+import { GlassButton, GlassStyles, setGlassTempo } from "./vendor/liquid-glass";
 import { Gallery } from "./gallery";
 import "./style.css";
 
@@ -161,6 +161,8 @@ function Showcase() {
     </main>
   );
 }
+
+setGlassTempo("quick");
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
