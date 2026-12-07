@@ -11,14 +11,16 @@ Demo: **https://chronohue.isamarin.xyz/**
 
 ## Packages
 
-| Package                                         | Path                                       | What it is                                    |
-| ----------------------------------------------- | ------------------------------------------ | --------------------------------------------- |
-| [`chronochrome`](packages/core)                 | [`packages/core`](packages/core)           | Core: palette, solar/moon math, CSS vars      |
-| [`@chronochrome/tailwind`](packages/tailwind)   | [`packages/tailwind`](packages/tailwind)   | Tailwind v3 plugin / v4 theme tokens          |
-| [`@chronochrome/svelte`](packages/svelte)       | [`packages/svelte`](packages/svelte)       | Svelte 5 store and `<ChronoChrome>` component |
-| [`@chronochrome/bootstrap`](packages/bootstrap) | [`packages/bootstrap`](packages/bootstrap) | Bootstrap 5 `--bs-primary` mapping            |
-| [`@chronochrome/widget`](packages/widget)       | [`packages/widget`](packages/widget)       | Sun and moon on their day arcs (SVG)          |
-| `@chronochrome/demo` (private)                  | [`apps/demo`](apps/demo)                   | Interactive playground, deployed to Luma      |
+| Package                                               | Path                                                       | What it is                                    |
+| ----------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------- |
+| [`chronochrome`](packages/core)                       | [`packages/core`](packages/core)                           | Core: palette, solar/moon math, CSS vars      |
+| [`@chronochrome/tailwind`](packages/tailwind)         | [`packages/tailwind`](packages/tailwind)                   | Tailwind v3 plugin / v4 theme tokens          |
+| [`@chronochrome/svelte`](packages/svelte)             | [`packages/svelte`](packages/svelte)                       | Svelte 5 store and `<ChronoChrome>` component |
+| [`@chronochrome/bootstrap`](packages/bootstrap)       | [`packages/bootstrap`](packages/bootstrap)                 | Bootstrap 5 `--bs-primary` mapping            |
+| [`@chronochrome/liquid-glass`](packages/liquid-glass) | [`packages/liquid-glass`](packages/liquid-glass)           | Scoped accent tokens for Liquid Glass UI      |
+| [`@chronochrome/widget`](packages/widget)             | [`packages/widget`](packages/widget)                       | Sun and moon on their day arcs (SVG)          |
+| `@chronochrome/demo` (private)                        | [`apps/demo`](apps/demo)                                   | Interactive playground, deployed to Luma      |
+| `@chronochrome/liquid-glass-showcase` (private)       | [`apps/liquid-glass-showcase`](apps/liquid-glass-showcase) | Offline HTML component showcase               |
 
 Adapters and the widget take `chronochrome` as a **peer dependency**, so an app
 always has exactly one copy of the core.
