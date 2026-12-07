@@ -3,16 +3,8 @@ import type { CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import { sampleLightHue } from "chronochrome";
 import { liquidGlassVars } from "@chronochrome/liquid-glass";
-import {
-  GlassButton,
-  GlassButtonGroup,
-  GlassButtonGroupItem,
-  GlassCard,
-  GlassStyles,
-  GlassTabs,
-} from "./vendor/liquid-glass";
-import { RangeSlider } from "./vendor/liquid-glass/controls/RangeSlider";
-import { Switch } from "./vendor/liquid-glass/controls/Switch";
+import { GlassButton, GlassStyles } from "./vendor/liquid-glass";
+import { Gallery } from "./gallery";
 import "./style.css";
 
 const locations = [
@@ -33,28 +25,6 @@ const phases = {
   dusk: "Сумерки",
 };
 
-const catalog = [
-  ["GlassButton", "Кнопка", "button"],
-  ["GlassActionButton", "Действие с индикатором результата", "action-button"],
-  ["GlassTabs", "Переключатель режима", "tabs"],
-  ["GlassBadge", "Метка", "badge"],
-  ["GlassSlideToConfirm", "Подтверждение жестом", "slide-to-confirm"],
-  ["GlassCard", "Карточка", "card"],
-  ["GlassButtonGroup", "Группа кнопок", "button-group"],
-  ["RangeSlider", "Ползунок", "slider"],
-  ["Switch", "Переключатель", "switch"],
-  ["Checkbox", "Флажок", "checkbox"],
-  ["GlassSelect", "Выбор значения", "select"],
-  ["GlassDropdownMenu", "Выпадающее меню", "dropdown-menu"],
-  ["GlassPopover", "Всплывающая панель", "popover"],
-  ["GlassMenu", "Меню", "menu"],
-  ["GlassSearch", "Поиск", "search"],
-  ["GlassDialog", "Диалог", "dialog"],
-  ["GlassAccordion", "Сворачиваемые секции", "accordion"],
-  ["GlassToaster", "Уведомления", "toast"],
-  ["sweepPage", "Переход между экранами", "sweep"],
-];
-
 const formatTime = (minute: number) =>
   [Math.floor(minute / 60), minute % 60].map((n) => String(n).padStart(2, "0")).join(":");
 
@@ -63,9 +33,6 @@ function Showcase() {
   const [minute, setMinute] = useState(16 * 60 + 30);
   const [city, setCity] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [mode, setMode] = useState("color");
-  const [level, setLevel] = useState(65);
-  const [enabled, setEnabled] = useState(true);
   const location = locations[city];
   // Noon UTC lands on the selected civil date in all showcase presets.
   const snapshot = sampleLightHue({
@@ -187,64 +154,7 @@ function Showcase() {
           </div>
         </div>
       </section>
-      <section className="examples" aria-labelledby="examples-title">
-        <h2 id="examples-title">Живые образцы</h2>
-        <div className="sample-grid">
-          <GlassCard className="sample" optics={{ tintColor: snapshot.accent.hex }}>
-            <h3>Режим редактора</h3>
-            <GlassTabs
-              aria-label="Режим редактора"
-              value={mode}
-              onValueChange={setMode}
-              options={[
-                { value: "color", label: "Цвет" },
-                { value: "depth", label: "Глубина" },
-              ]}
-            />
-          </GlassCard>
-          <GlassCard className="sample" optics={{ tintColor: snapshot.accent.hex }}>
-            <h3>Время суток</h3>
-            <GlassButtonGroup aria-label="Время суток">
-              <GlassButtonGroupItem onClick={() => moveTo(360)}>Утро</GlassButtonGroupItem>
-              <GlassButtonGroupItem onClick={() => moveTo(720)}>День</GlassButtonGroupItem>
-              <GlassButtonGroupItem onClick={() => moveTo(1200)}>Вечер</GlassButtonGroupItem>
-            </GlassButtonGroup>
-          </GlassCard>
-          <GlassCard className="sample" optics={{ tintColor: snapshot.accent.hex }}>
-            <h3>Уровень и переключатель</h3>
-            <RangeSlider
-              min={0}
-              max={100}
-              label="Уровень"
-              value={level}
-              onChange={setLevel}
-              color={snapshot.accent.hex}
-              theme="dark"
-            />
-            <Switch
-              checked={enabled}
-              onChange={setEnabled}
-              label="Акцент"
-              color={snapshot.accent.hex}
-              theme="dark"
-            />
-          </GlassCard>
-        </div>
-      </section>
-      <section id="catalog" aria-labelledby="catalog-title">
-        <h2 id="catalog-title">Все компоненты</h2>
-        <ul className="catalog">
-          {catalog.map(([name, description, slug]) => (
-            <li key={name}>
-              <a href={`https://liquidglass.onemorethink.dev/docs/${slug}.md`}>
-                <code>{name}</code>
-                <span>{description}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Gallery accent={snapshot.accent.hex} moveTo={moveTo} />
       <footer>
         <code>@chronochrome/liquid-glass</code>
       </footer>
